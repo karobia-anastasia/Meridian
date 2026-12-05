@@ -2,8 +2,13 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 const contactForm = document.querySelector('#contact-form');
 const contactFeedback = document.querySelector('#contact-feedback');
+const siteHeader = document.querySelector('.site-header');
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const yearEl = document.querySelector('#year');
+if (yearEl) {
+  const currentYear = new Date().getFullYear();
+  yearEl.textContent = currentYear > 2027 ? `2026–${currentYear}` : '2026–2027';
+}
 
 menuToggle?.addEventListener('click', () => {
   const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
@@ -19,6 +24,76 @@ primaryNav?.querySelectorAll('a').forEach((link) => {
     menuToggle?.setAttribute('aria-label', 'Open navigation');
   });
 });
+
+// Sticky header state & top scroll progress bar
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+progressBar.setAttribute('aria-hidden', 'true');
+document.body.prepend(progressBar);
+
+let scrollTicking = false;
+const updateScrollUI = () => {
+  const scrollY = window.scrollY;
+  siteHeader?.classList.toggle('is-scrolled', scrollY > 12);
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+  progressBar.style.transform = `scaleX(${ratio})`;
+  scrollTicking = false;
+};
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateScrollUI);
+    scrollTicking = true;
+  }
+}, { passive: true });
+updateScrollUI();
+
+// Service category filter pills
+const filterButtons = [...document.querySelectorAll('.service-filter')];
+const serviceCards = [...document.querySelectorAll('.service-card[data-category]')];
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    filterButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    serviceCards.forEach((card) => {
+      const visible = filter === 'all' || card.dataset.category === filter;
+      card.classList.toggle('is-hidden', !visible);
+      if (visible) card.classList.add('is-visible');
+    });
+  });
+});
+
+// Scroll reveal animations
+const revealTargets = document.querySelectorAll(
+  '.snapshot-card, .service-card, .about .industry-grid article, .industries .industry-grid article, .benefit-item, .fit-card, .faq-item'
+);
+if ('IntersectionObserver' in window && revealTargets.length) {
+  document.documentElement.classList.add('reveal-ready');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  revealTargets.forEach((el, index) => {
+    el.setAttribute('data-reveal', '');
+    el.style.transitionDelay = `${(index % 4) * 55}ms`;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
+}
 
 const solutions = {
   club: {

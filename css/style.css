@@ -15,16 +15,16 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Palette */
-  --navy: #142a5c;
+  --navy: #0c1b2f;
   --white: #ffffff;
-  --orange: #f47a20;
-  --yellow: #f5b82e;
+  --blue: #086bac;
+  --cyan: #0aaed0;
   --sky: #e8f0fd;          /* light blue used for tags */
 
   /* Roles, light theme */
   --bg: var(--white);
   --fg: var(--navy);
-  --accent: var(--orange);
+  --accent: var(--blue);
   --btn-bg: var(--navy);
   --btn-fg: var(--white);
   --inverse-bg: var(--navy);
@@ -37,7 +37,7 @@
   --chip: color-mix(in srgb, var(--fg) 6%, var(--bg));
   --tag-bg: var(--sky);
   --tint: color-mix(in srgb, var(--navy) 7%, var(--white));
-  --accent-ink: #c2500a;                      /* orange dark enough for small text on white */
+  --accent-ink: #075a91;                      /* orange dark enough for small text on white */
   --highlight: var(--accent-ink);             /* label accent; yellow on navy panels */
 
   /* Type */
@@ -83,7 +83,7 @@
     --tag-bg: color-mix(in srgb, var(--white) 10%, var(--navy));
     --tint: color-mix(in srgb, var(--white) 4%, var(--navy));
     --accent-ink: #fb9a55;
-    --highlight: var(--yellow);
+    --highlight: var(--cyan);
     color-scheme: dark;
   }
 }
@@ -98,7 +98,7 @@
   --tag-bg: color-mix(in srgb, var(--white) 10%, var(--navy));
   --tint: color-mix(in srgb, var(--white) 4%, var(--navy));
   --accent-ink: #fb9a55;
-  --highlight: var(--yellow);
+  --highlight: var(--cyan);
   color-scheme: dark;
 }
 
@@ -108,14 +108,14 @@
 .theme-inverse {
   --bg: var(--inverse-bg);
   --fg: var(--white);
-  --btn-bg: var(--orange);
+  --btn-bg: var(--blue);
   --btn-fg: var(--navy);
   --muted: color-mix(in srgb, var(--fg) 74%, var(--bg));
   --faint: color-mix(in srgb, var(--fg) 62%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 16%, var(--bg));
   --surface: color-mix(in srgb, var(--fg) 5%, var(--bg));
   --chip: color-mix(in srgb, var(--fg) 11%, var(--bg));
-  --highlight: var(--yellow);
+  --highlight: var(--cyan);
 
   background: var(--bg);
   color: var(--fg);
@@ -255,7 +255,7 @@ p { text-wrap: pretty; }
 .btn .icon { font-size: 0.8em; }
 .btn:hover { background: var(--accent); color: var(--navy); }
 .btn:active { transform: translateY(1px); }
-.btn--accent { --btn-bg: var(--orange); --btn-fg: var(--navy); }
+.btn--accent { --btn-bg: var(--blue); --btn-fg: var(--navy); }
 .btn--accent:hover { background: var(--fg); color: var(--bg); }
 
 .btn--small { padding: 0.55rem 0.95rem; font-size: var(--fs-sm); }

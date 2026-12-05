@@ -1,6 +1,6 @@
-# Meridian Labs
+# Meridian Safeholds Software Limited
 
-Marketing website for a business portfolio of digital products and services. Meridian Labs is a suggested working name; confirm company-name, trademark and domain availability before launch.
+Secure, scalable software built for all business. Meridian Safeholds Software Limited engineers secure, high-performance software solutions and digital products designed to help organizations operate smarter and scale globally.
 
 ## Product pages
 
@@ -20,8 +20,17 @@ The homepage is a product snapshot linking to each detail page. Each product pag
 - Consultancy
 - Custom product development
 - Implementation, onboarding and support
+- Data analysis
+- Payment integrations
+- USSD integration
+- SMS integration
+- WhatsApp integration
+- Graphic design
+- Branding
+- Digital marketing
+- SEO optimization
 
-Calls and WhatsApp demo links both use `0757 622 352`. Visitors review and send the WhatsApp message themselves.
+Calls use `0757 622 352` and `0732 039 599`; WhatsApp demo links use `0757 622 352`. Visitors review and send the WhatsApp message themselves.
 
 ## Run locally
 
